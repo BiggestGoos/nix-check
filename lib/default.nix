@@ -18,7 +18,7 @@ let
     else
       gen rng;
 
-  recurseCond = x: builtins.isAttrs x && !(isProperty x);
+  recurseCond = x: !(isProperty x);
 
   isProperty = value: value._type or null == "property";
 
@@ -242,7 +242,7 @@ let
         in
         {
           rng = result.acc;
-          value = result.result;
+          inherit (result) value;
         }
       );
 
